@@ -38,12 +38,13 @@ class OrderController extends Controller
         $data = $request->validate([
             'phone'    => 'required|string|max:20',
             'note'     => 'nullable|string|max:500',
-            'document' => 'required|file|mimes:pdf,jpg,jpeg,png|max:2048',
+            'document' => 'required|file|mimes:pdf,jpg,jpeg,png',
         ]);
 
         // Disimpan di disk "local" (storage/app/private), bukan public,
         // karena KTP adalah data pribadi
         $data['document'] = $request->file('document')->store('ktp', 'local');
+        
 
         $order = $car->orders()->create($data + ['user_id' => $request->user()->id]);
 
@@ -55,7 +56,7 @@ class OrderController extends Controller
         KirimEmailPesanan::dispatch($order);
         Notification::send(User::where('role', 'admin')->get(), new PesananBaruNotification($order));
 
-        return redirect()->route('buyer.orders.index')
+        return redirect()->route('buyer.orders.index') 
             ->with('success', 'Pesanan berhasil dikirim! Cek email Anda untuk konfirmasi.');
     }
 
