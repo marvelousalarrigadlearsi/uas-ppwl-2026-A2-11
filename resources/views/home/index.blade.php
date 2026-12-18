@@ -26,8 +26,14 @@
                 <option @selected(request('transmisi') === $t)>{{ $t }}</option>
             @endforeach
         </select>
+        <select name="bahan_bakar" class="form-select w-auto">
+            <option value="">Semua bahan bakar</option>
+            @foreach (\App\Models\Car::BAHAN_BAKAR as $b)
+                <option @selected(request('bahan_bakar') === $b)>{{ $b }}</option>
+            @endforeach
+        </select>
         <button class="btn btn-primary"><i class="bi bi-search"></i> Cari</button>
-        @if (request()->hasAny(['q', 'merek', 'transmisi']))
+        @if (request()->hasAny(['q', 'merek', 'transmisi', 'bahan_bakar']))
             <a href="{{ route('home') }}" class="btn btn-outline-secondary">Reset</a>
         @endif
     </form>
@@ -35,7 +41,7 @@
 
 <div class="row g-4">
     @forelse ($cars as $car)
-        <div class="col-sm-6 col-lg-3">
+        <div class="col-sm-6 col-lg-4">
             <div class="card h-100 shadow-sm border-0">
                 <a href="{{ route('cars.show', $car) }}">
                     <img src="{{ $car->photo_url }}" class="card-img-top" alt="{{ $car->nama_lengkap }}" loading="lazy">
@@ -48,7 +54,6 @@
                     <p class="text-muted small mb-2">
                         {{ $car->year }} &middot; {{ number_format($car->mileage, 0, ',', '.') }} km &middot; {{ $car->transmission }} &middot; {{ $car->fuel }}
                     </p>
-                    {{-- BAB 6: format rupiah memakai helper rupiah() --}}
                     <h5 class="text-primary mb-0">{{ rupiah($car->price) }}</h5>
                 </div>
                 <div class="card-footer bg-white border-0 pb-3">
@@ -62,4 +67,6 @@
         </div>
     @endforelse
 </div>
+
+<div class="mt-4">{{ $cars->links() }}</div>
 @endsection

@@ -11,21 +11,22 @@ use Illuminate\Http\Request;
 class HomeController extends Controller
 {
     // BAB 5 (Read) + BAB 6 (pencarian & pagination)
-    public function index(Request $request)
-    {
-        $cars = Car::with('brand')
-            ->cari($request->q)
-            ->when($request->merek, fn ($q, $slug) => $q->whereHas('brand', fn ($b) => $b->where('slug', $slug)))
-            ->when($request->transmisi, fn ($q, $t) => $q->where('transmission', $t))
-            ->orderByRaw("CASE WHEN status = 'tersedia' THEN 0 ELSE 1 END")
-            ->latest()
-            ->paginate(4)
-            ->withQueryString();
+public function index(Request $request)
+{
+    $cars = Car::with('brand')
+        ->cari($request->q)
+        ->when($request->merek, fn ($q, $slug) => $q->whereHas('brand', fn ($b) => $b->where('slug', $slug)))
+        ->when($request->transmisi, fn ($q, $t) => $q->where('transmission', $t))
+        ->when($request->bahan_bakar, fn ($q, $f) => $q->where('fuel', $f))
+        ->orderByRaw("CASE WHEN status = 'tersedia' THEN 0 ELSE 1 END")
+        ->latest()
+        ->paginate(6)
+        ->withQueryString();
 
-        $brands = Brand::orderBy('name')->get();
+    $brands = Brand::orderBy('name')->get();
 
-        return view('home.index', compact('cars', 'brands'));
-    }
+    return view('home.index', compact('cars', 'brands'));
+}
 
     // BAB 12: URL SEO, misalnya /mobil/toyota-avanza-g-2021
     public function show(Car $car)
