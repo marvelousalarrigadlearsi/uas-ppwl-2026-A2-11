@@ -77,26 +77,22 @@
                     @else
                         <h5>Pesan Mobil Ini</h5>
                         @include('partials.errors')
-                        <form action="{{ route('buyer.orders.store', $car) }}" method="POST">
-                            @csrf
-                            <div class="mb-2">
-                                <label class="form-label">No. HP / WhatsApp</label>
-                                <input type="text" name="phone" value="{{ old('phone', auth()->user()->phone) }}" class="form-control" required>
-                            </div>
-                            <div class="mb-2">
-
-                                @if ($document->exists) @method('PUT') @endif
-                                
-                                <label class="form-label">Foto/scan KTP <small class="text-muted">(pdf/jpg/png)</small></label>
-                                <input type="file" name="document" class="form-control" accept=".pdf,.jpg,.jpeg,.png" required>
-                            
-                            </div>
-                            <div class="mb-3">
-                                <label class="form-label">Catatan <small class="text-muted">(opsional)</small></label>
-                                <textarea name="note" rows="2" class="form-control" placeholder="Misal: ingin survei hari Sabtu">{{ old('note') }}</textarea>
-                            </div>
-                            <button class="btn btn-primary w-100"><i class="bi bi-cart-check"></i> Kirim Pesanan</button>
-                        </form>
+                        <form action="{{ route('buyer.orders.store', $car) }}" method="POST" enctype="multipart/form-data">
+    @csrf
+    <div class="mb-2">
+        <label class="form-label">No. HP / WhatsApp</label>
+        <input type="text" name="phone" value="{{ old('phone', auth()->user()->phone) }}" class="form-control" required>
+    </div>
+    <div class="mb-2">
+        <label class="form-label">Foto/scan KTP <small class="text-muted">(pdf/jpg/png)</small></label>
+        <input type="file" name="document" class="form-control" accept=".pdf,.jpg,.jpeg,.png" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Catatan <small class="text-muted">(opsional)</small></label>
+        <textarea name="note" rows="2" class="form-control" placeholder="Misal: ingin survei hari Sabtu">{{ old('note') }}</textarea>
+    </div>
+    <button class="btn btn-primary w-100"><i class="bi bi-cart-check"></i> Kirim Pesanan</button>
+</form>
                     @endif
                 @endguest
             </div>
