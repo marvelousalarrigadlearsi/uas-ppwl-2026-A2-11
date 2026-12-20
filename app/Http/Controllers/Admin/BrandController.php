@@ -34,16 +34,17 @@ class BrandController extends Controller
     {
         return view('admin.brands.form', compact('brand'));
     }
-
     public function update(Request $request, Brand $brand)
-    {
-        $data = $request->validate([
-            'name' => ['required', 'string', 'max:50', Rule::unique('brands', 'name')->ignore($brand->id)],
-        ]);
-        $brand->update($data);
+{
+    $data = $request->validate([
+        'name' => ['required', 'string', 'max:50', Rule::unique('brands', 'name')->ignore($brand->id)],
+    ]);
+    $brand->update($data);
 
-        return redirect()->route('admin.brands.index');
-    }
+    return redirect()->route('admin.brands.index')->with('success', 'Merek berhasil diperbarui.');
+}
+
+
 
     public function destroy(Brand $brand)
     {
